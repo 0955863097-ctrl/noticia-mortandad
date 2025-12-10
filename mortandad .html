@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mortandad - Cementerio Municipal</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="header">
+        <!-- mismo menú que arriba -->
+    </header>
+
+    <main class="container mortandad-page">
+        <h2>Esquelas y Fallecimientos Recientes</h2>
+        <p class="intro">Listado de difuntos inhumados o incinerados en las últimas semanas.</p>
+
+        <div class="esquelas-grid">
+            <div class="esquela">
+                <h3>María González Pérez</h3>
+                <span class="edad">Fallecida a los 89 años</span>
+                <span class="fecha-fallecimiento">08 de diciembre de 2025</span>
+                <p>El funeral se celebrará el día 10 de diciembre a las 11:30 h en la parroquia de San Pedro.</p>
+            </div>
+
+            <div class="esquela">
+                <h3>Antonio López Martínez</h3>
+                <span class="edad">Fallecido a los 76 años</span>
+                <span class="fecha-fallecimiento">05 de diciembre de 2025</span>
+                <p>Velatorio en Tanatorio Municipal, sala 3. Misa de corpore insepulto el día 7 a las 17:00 h.</p>
+            </div>
+
+            <div class="esquela">
+                <h3>Carmen Ruiz Sánchez</h3>
+                <span class="edad">Fallecida a los 92 años</span>
+                <span class="fecha-fallecimiento">02 de diciembre de 2025</span>
+                <p>Sus restos descansan en el nicho 245 del bloque C.</p>
+            </div>
+
+            <!-- Añade más según necesites -->
+        </div>
+
+        <div class="buscador">
+            <h3>Buscar difunto</h3>
+            <input type="text" placeholder="Nombre y apellidos..." id="buscar">
+        </div>
+    </main>
+
+    <footer class="footer">
+        <!-- mismo footer -->
+    </footer>
+
+    <script>
+        // Búsqueda simple en cliente
+        document.getElementById('buscar').addEventListener('keyup', function () {
+            let filtro = this.value.toLowerCase();
+            document.querySelectorAll('.esquela').forEach(esquela => {
+                let texto = esquela.textContent.toLowerCase();
+                esquela.style.display = texto.includes(filtro) ? '' : 'none';
+            });
+        });
+    </script>
+</body>
+
+</html>
